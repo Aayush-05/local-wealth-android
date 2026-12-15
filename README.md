@@ -15,7 +15,16 @@ and answers questions with AI that runs entirely on the device. It has **no inte
 ![On-device AI](https://img.shields.io/badge/AI-Gemma%20on--device-0F9D58)
 ![No internet](https://img.shields.io/badge/Internet%20permission-none-1f1f1f)
 
-[**⬇️ Download the APK (early preview)**](https://github.com/Aayush-05/local-wealth-android/releases/latest)
+<br/>
+
+<a href="https://github.com/Aayush-05/local-wealth-android/releases/latest">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/download-dark.svg">
+    <img src="docs/assets/download-light.svg" width="300" alt="Download for Android: APK v0.1.0, early preview">
+  </picture>
+</a>
+
+<sub>Android 9+ · ~70 MB · <a href="#ai-in-the-github-download">what's included in this download</a></sub>
 
 </div>
 
@@ -94,6 +103,19 @@ Rules handle the formats they know, fast and exactly. The AI handles the long ta
 | Gemma 3 1B | Ask LW, the plain-language assistant | Phones with 6 GB+ RAM |
 
 Models ship as Play AI packs and run through MediaPipe. On supported phones, Gemini Nano can be used instead.
+
+### AI in the GitHub download
+
+The Gemma models above are delivered through Google Play, so **the APK on the [releases page](https://github.com/Aayush-05/local-wealth-android/releases/latest) doesn't include them.** Here's what that means:
+
+| | In the GitHub APK |
+|---|---|
+| Reading bank, card and UPI messages | ✅ Works: LW's rule-based parser covers every sender in [Coverage](#coverage) |
+| Categories | ✅ Works: built-in merchant dictionary and your own rules |
+| Insights, bills, goals, tax, backups | ✅ Works: no AI needed |
+| Unfamiliar message formats | ⚠️ Read by Gemini Nano or your own model file if available; otherwise they wait in **Needs review** for you to add in a tap |
+| Smart categories for unknown merchants | ⚠️ Play build only |
+| Ask LW | ⚠️ Works on phones with **Gemini Nano** built in (recent Pixel and Galaxy flagships), or if you add a Gemma `.task` model file in Settings |
 
 ## Tech stack
 

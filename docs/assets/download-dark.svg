@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Download for Android, APK v0.1.0 early preview">
+  <rect x="0.5" y="0.5" width="299" height="63" rx="16" fill="#FFFFFF" stroke="#E5E5EA"/>
+  <circle cx="36" cy="32" r="18" fill="#30D158"/>
+  <path d="M36 23 V38 M29.5 32 L36 38.5 L42.5 32 M28 42 H44" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1C1C1E">Download for Android</text>
+  <text x="66" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#6E6E73">APK · v0.1.0 · early preview</text>
+</svg>
