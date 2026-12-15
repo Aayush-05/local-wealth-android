@@ -115,7 +115,19 @@ The Gemma models above are delivered through Google Play, so **the APK on the [r
 | Insights, bills, goals, tax, backups | ✅ Works: no AI needed |
 | Unfamiliar message formats | ⚠️ Read by Gemini Nano or your own model file if available; otherwise they wait in **Needs review** in Activity |
 | Smart categories for unknown merchants | ⚠️ Play build only |
-| Ask LW | ⚠️ Works on phones with **Gemini Nano** built in (recent Pixel and Galaxy flagships), or if you add a Gemma `.task` model file in Settings |
+| Ask LW | ⚠️ Works on phones with **Gemini Nano** built in (recent Pixel and Galaxy flagships), or with a Gemma model file: [how to set it up](#getting-the-ai-on-a-github-install) |
+
+#### Getting the AI on a GitHub install
+
+Open **Settings → On-device AI** in LW. It shows which models your phone has and offers the right option:
+
+1. **Gemini Nano (easiest, if your phone supports it).** On phones with Google's AICore, such as recent Pixel and Galaxy flagships, tap **Download Gemini Nano**. Android downloads it once (about 1–3 GB, Wi-Fi recommended). It then powers Ask LW and reads unfamiliar messages.
+2. **A Gemma model file (any phone with 6 GB+ RAM).** If Nano isn't available, LW shows **Use a model file**:
+   1. Sign in at [Hugging Face](https://huggingface.co) (free) and accept the Gemma terms on [litert-community/Gemma3-1B-IT](https://huggingface.co/litert-community/Gemma3-1B-IT).
+   2. Download **`Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task`** (about 530 MB) from the repo's *Files* tab, on your phone or on a computer and then copy it over.
+   3. In LW, tap **Use a model file** and pick it. LW copies it into its private storage; you can delete the download afterwards.
+
+LW never downloads anything itself; Android or you do. Smart categories (EmbeddingGemma) and LW's fine-tuned extractor can't be added by hand yet; they arrive with the Play Store build.
 
 ## Tech stack
 
