@@ -14,6 +14,7 @@ and answers questions with AI that runs entirely on the device. It has **no inte
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
 ![On-device AI](https://img.shields.io/badge/AI-Gemma%20on--device-0F9D58)
 ![No internet](https://img.shields.io/badge/Internet%20permission-none-1f1f1f)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
 <br/>
 
@@ -185,6 +186,12 @@ adb shell run-as app.localwealth.debug cp /data/local/tmp/corpus.txt cache/corpu
 adb shell am broadcast -a app.localwealth.debug.SET_APP_LOCK -p app.localwealth.debug --ez enabled false --ez onboarded true --es inject corpus.txt
 adb emu sms send AXHDFCBK "Rs.1,499.00 spent on HDFC Bank Card x9087 at CROMA RETAIL on 2026-12-13:10:00:00."
 ```
+
+## License
+
+Local Wealth is open source under the [Apache License 2.0](LICENSE): you can use, change and share the code, including commercially, as long as you keep the licence and [NOTICE](NOTICE). The name "Local Wealth" and the LW logo aren't covered by the licence.
+
+The Gemma models the app uses aren't in this repository; they're covered by Google's [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
 
 ---
 
