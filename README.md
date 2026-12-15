@@ -6,7 +6,7 @@
 
 **Your money, worked out on your phone.**
 
-An Android personal-finance app that reads your bank, card and UPI messages, builds a clean ledger, tracks bills and goals,
+An Android personal-finance app, built for India, that reads your bank, card, UPI and investment messages, builds a clean ledger, tracks bills and goals,
 and answers questions with AI that runs entirely on the device. It has **no internet permission**, so your data can't leave the phone.
 
 [![CI](https://github.com/Aayush-05/local-wealth-android/actions/workflows/ci.yml/badge.svg)](https://github.com/Aayush-05/local-wealth-android/actions/workflows/ci.yml)
@@ -39,7 +39,7 @@ Most finance apps want your bank login, upload your transactions to a server and
 |---|---|
 | 🔒 **Private by design** | No `INTERNET` permission; CI fails the build if one appears. The database is encrypted with SQLCipher, its key sits in the Android Keystore, and backups are password-encrypted. |
 | 🧠 **AI that stays on the phone** | Three small Gemma models do the clever parts offline: reading messy SMS, sorting spending into categories, and answering questions in plain language. |
-| 🇮🇳 **Built for India** | UPI, bank and card SMS formats, PDF/CSV bank statements, lakh/crore formatting, the Indian financial year and old vs new tax regime. |
+| 🇮🇳 **Built for India** | Understands messages from 30 banks plus cards, UPI wallets, brokers, mutual funds, EPF and NPS. Rupees in lakh/crore, the April–March financial year, and old vs new tax regime. |
 | ⚡ **Zero data entry** | Transactions arrive as messages land. Duplicates and self-transfers are matched automatically across accounts. |
 
 ## What it does
@@ -53,6 +53,18 @@ Most finance apps want your bank login, upload your transactions to a server and
 - **Tax**: old vs new regime comparison for the Indian financial year.
 - **Ask LW**: ask "how much did I spend on food last month?" and get an answer from your own data, computed on the phone.
 - **Extras**: home-screen widget, quick-settings tile, weekly summary, split bills, app lock and encrypted backup/restore.
+
+## Coverage
+
+LW recognises messages from these senders out of the box. Anything else still goes through the on-device AI extractor.
+
+| Type | Supported |
+|---|---|
+| **Banks (30)** | HDFC, ICICI, SBI, Axis, Kotak, PNB, Bank of Baroda, Bank of India, Canara, Union Bank, IDFC FIRST, IndusInd, Yes Bank, Federal, AU Small Finance, RBL, IDBI, Indian Bank, Indian Overseas Bank, Central Bank, Standard Chartered, HSBC, Citibank, DBS, Jupiter, Fi, Paytm Payments Bank, Airtel Payments Bank, Equitas, Ujjivan |
+| **Credit cards** | Amex, SBI Card, OneCard, Slice, plus the bank cards above |
+| **UPI and wallets** | PhonePe, Paytm, Amazon Pay, MobiKwik, and UPI from every bank above |
+| **Investments** | Zerodha, Groww, CAMS and KFintech (mutual funds), NSDL and CDSL (demat) |
+| **Retirement** | EPFO (PF), NPS |
 
 ## How it works
 
