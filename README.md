@@ -113,7 +113,7 @@ The Gemma models above are delivered through Google Play, so **the APK on the [r
 | Reading bank, card and UPI messages | ✅ Works: LW's rule-based parser covers every sender in [Coverage](#coverage) |
 | Categories | ✅ Works: built-in merchant dictionary and your own rules |
 | Insights, bills, goals, tax, backups | ✅ Works: no AI needed |
-| Unfamiliar message formats | ⚠️ Read by Gemini Nano or your own model file if available; otherwise they wait in **Needs review** for you to add in a tap |
+| Unfamiliar message formats | ⚠️ Read by Gemini Nano or your own model file if available; otherwise they wait in **Needs review** in Activity |
 | Smart categories for unknown merchants | ⚠️ Play build only |
 | Ask LW | ⚠️ Works on phones with **Gemini Nano** built in (recent Pixel and Galaxy flagships), or if you add a Gemma `.task` model file in Settings |
 
