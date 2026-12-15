@@ -1,0 +1,1 @@
+Phones under 6 GB RAM get no assistant model; Ask LW uses the LW model and rules.

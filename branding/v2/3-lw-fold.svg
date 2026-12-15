@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13563F"/><stop offset="1" stop-color="#071F18"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEAB0"/><stop offset=".45" stop-color="#F2BD55"/><stop offset="1" stop-color="#B8741E"/></linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <rect width="108" height="108" rx="24" fill="url(#glow)"/>
+  <g transform="translate(2,2) scale(.96)">
+    <polygon points="19.5,20.0 19.5,90.5 32.5,77.5 32.5,20.0" fill="#FFE6A6"/>
+    <polygon points="19.5,90.5 50.6,90.5 41.4,77.5 32.5,77.5" fill="#B8741E"/>
+    <polygon points="50.6,90.5 58.5,68.1 57.5,31.9 41.4,77.5" fill="#F4C560"/>
+    <polygon points="58.5,68.1 68.0,91.0 68.0,57.0 57.5,31.9" fill="#8F5A18"/>
+    <polygon points="68.0,91.0 88.0,42.5 76.0,37.5 68.0,57.0" fill="#FFD98A"/>
+    <polygon points="87.7,26.1 94.0,44.9 82.0,40.0" fill="#FFEFC4"/>
+    <polygon points="87.7,26.1 82.0,40.0 70.0,35.1" fill="#E8AC45"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13563F"/><stop offset="1" stop-color="#071F18"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEAB0"/><stop offset=".45" stop-color="#F2BD55"/><stop offset="1" stop-color="#B8741E"/></linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <rect width="108" height="108" rx="24" fill="url(#glow)"/>
+  <defs>
+    <clipPath id="cap"><rect x="32" y="16" width="44" height="76" rx="22"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3226"/><stop offset="1" stop-color="#1D6B50"/></linearGradient>
+  </defs>
+  <rect x="32" y="16" width="44" height="76" rx="22" fill="url(#sky)"/>
+  <g clip-path="url(#cap)">
+    <circle cx="54" cy="50" r="13" fill="url(#gold)"/>
+    <rect x="36" y="74" width="8" height="30" rx="2" fill="#F2BD55" opacity=".55"/>
+    <rect x="46" y="68" width="8" height="36" rx="2" fill="#F2BD55" opacity=".7"/>
+    <rect x="56" y="62" width="8" height="42" rx="2" fill="#F2BD55" opacity=".85"/>
+    <rect x="66" y="55" width="8" height="49" rx="2" fill="url(#gold)"/>
+  </g>
+  <rect x="32" y="16" width="44" height="76" rx="22" fill="none" stroke="url(#gold)" stroke-width="4"/>
+</svg>

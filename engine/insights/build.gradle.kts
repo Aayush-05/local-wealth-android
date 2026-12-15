@@ -1,0 +1,7 @@
+plugins {
+    alias(libs.plugins.lw.jvm.library)
+}
+
+dependencies {
+    api(projects.core.model)
+}

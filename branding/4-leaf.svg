@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2F2F7"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A9D6E"/><stop offset="1" stop-color="#5BE38B"/></linearGradient>
+    <mask id="kh"><rect width="108" height="108" fill="#fff"/>
+      <circle cx="54" cy="51" r="5" fill="#000"/><path d="M51.5 53 H56.5 L58 64 H50 Z" fill="#000"/></mask>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <path d="M54 20 C72 34 78 56 54 88 C30 56 36 34 54 20 Z" fill="url(#leaf)" mask="url(#kh)"/>
+</svg>

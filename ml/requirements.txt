@@ -1,0 +1,9 @@
+# Training (the notebook's main environment). Pinned to what the notebook was written against.
+transformers==4.56.2
+trl==0.21.0
+peft==0.17.1
+datasets==4.0.0
+accelerate==1.10.1
+# convert.py and bundle.py each run in their own environment (see LW_train_extractor.ipynb):
+#   torch==2.8.0 ai-edge-torch==0.6.0      (Python 3.12)
+#   mediapipe==0.10.21                     (Python 3.12)

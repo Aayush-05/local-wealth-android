@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1F4B"/><stop offset="1" stop-color="#070A1C"/></linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#6D5BFF" stop-opacity=".35"/><stop offset="1" stop-color="#6D5BFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="p1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+    <linearGradient id="p2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#FDE047"/></linearGradient>
+    <linearGradient id="p3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E11D48"/><stop offset="1" stop-color="#FB923C"/></linearGradient>
+    <path id="petal" d="M54 86 C36 68 38 40 54 18 C70 40 72 68 54 86 Z"/>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <rect width="108" height="108" rx="24" fill="url(#halo)"/>
+  <g style="mix-blend-mode:screen">
+    <use href="#petal" fill="url(#p1)" opacity=".9" transform="rotate(-38 54 86)"/>
+    <use href="#petal" fill="url(#p3)" opacity=".9" transform="rotate(38 54 86)"/>
+    <use href="#petal" fill="url(#p2)" opacity=".9" style="mix-blend-mode:screen"/>
+  </g>
+  <circle cx="54" cy="86" r="3.2" fill="#fff"/>
+</svg>

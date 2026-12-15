@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest test --stacktrace
+      - name: Assemble debug
+        run: ./gradlew assembleDebug
+      - name: Verify no network permission in merged manifests
+        run: |
+          ./gradlew :app:processReleaseMainManifest
+          for f in app/build/intermediates/merged_manifest/*/process*MainManifest/AndroidManifest.xml; do
+            echo "checking $f"; ! grep -q 'android.permission.INTERNET' "$f"
+          done
+      - name: Training scripts parse
+        run: |
+          python3 -c "import ast, glob; [ast.parse(open(f).read()) for f in glob.glob('ml/*.py')]"
+          python3 ml/check_prompts.py
+          python3 ml/make_notebook.py && git diff --exit-code ml/LW_train_extractor.ipynb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'

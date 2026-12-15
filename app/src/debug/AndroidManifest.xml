@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: lets automated UI checks turn the app lock off on emulators with a device PIN. -->
+        <receiver android:name="app.localwealth.debug.DebugToolsReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="app.localwealth.debug.SET_APP_LOCK" />
+            </intent-filter>
+        </receiver>
+        <provider android:name="app.localwealth.debug.MainThreadWatchdog" android:authorities="${applicationId}.watchdog" android:exported="false" />
+    </application>
+</manifest>

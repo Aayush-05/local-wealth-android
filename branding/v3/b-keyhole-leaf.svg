@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B0B3F"/><stop offset="1" stop-color="#0D0618"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".5" stop-color="#10B981"/><stop offset="1" stop-color="#D9F99D"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="hole">
+      <rect width="108" height="108" fill="#fff"/>
+      <g transform="rotate(-45 56 52)">
+        <circle cx="56" cy="46" r="7.5" fill="#000"/>
+        <path d="M51.5 50 L60.5 50 L63 66 L49 66 Z" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <path d="M28 82 L18 92" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+  <g mask="url(#hole)">
+    <path d="M28 82 C24 50 46 24 88 20 C90 58 66 84 28 82 Z" fill="url(#leaf)"/>
+    <path d="M28 82 C24 50 46 24 88 20 C70 30 44 46 28 82 Z" fill="url(#shine)"/>
+  </g>
+</svg>

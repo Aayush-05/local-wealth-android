@@ -1,0 +1,7 @@
+<resources>
+    <color name="lw_ink">#1C1C1E</color>
+    <color name="lw_green">#30D158</color>
+    <color name="lw_paper">#F5F5F7</color>
+    <color name="lw_splash">#FFFFFF</color>
+    <color name="lw_splash_ink">#1C1C1E</color>
+</resources>

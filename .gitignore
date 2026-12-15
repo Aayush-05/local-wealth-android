@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild/
+.cxx/
+*.keystore
+*.jks
+
+# On-device model weights are built by ml/ and never committed
+ai_*/src/main/assets/**/*.task
+ai_*/src/main/assets/**/*.tflite
+ai_*/src/main/assets/**/sentencepiece.model
+ml/out/
+ml/.venv/
+
+/dist/
+
+# Python caches
+__pycache__/
+*.pyc

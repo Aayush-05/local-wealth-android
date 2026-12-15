@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Which phones get which variant of the AI packs. "large" = phones sold with 6 GB RAM or more (they report ~5.5 GB+).
+     Pack folders named <folder>#group_large go to these phones; <folder>#group_other to everyone else
+     (the default group, app/build.gradle.kts). On the phone both appear as plain <folder>/. -->
+<config:device-targeting-config xmlns:config="http://schemas.android.com/apk/config">
+    <config:device-group name="large">
+        <config:device-selector ram-min-bytes="5000000000" />
+    </config:device-group>
+</config:device-targeting-config>
