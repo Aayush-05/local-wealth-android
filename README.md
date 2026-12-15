@@ -1,30 +1,95 @@
-# LW · Local Wealth
+<div align="center">
 
-![Local Wealth](docs/play/assets/feature-graphic-1024x500.png)
+<img src="docs/play/assets/play-icon-512.png" width="96" alt="LW logo" />
 
-Android personal finance that runs entirely on the phone. LW reads bank, card and UPI messages, builds a ledger,
-spots bills and subscriptions, plans goals, and answers questions with an on-device model. The app has **no INTERNET
-permission**.
+# Local Wealth
 
-**What makes it different**
+**Your money, worked out on your phone.**
 
-- **Private by design.** No internet permission at all; CI fails the build if one sneaks in. The database is encrypted
-  (SQLCipher, key in the Android Keystore) and backups are password-encrypted.
-- **On-device AI, three models.** A fine-tuned Gemma 3 270M pulls transactions out of messy bank SMS, EmbeddingGemma
-  sorts spending into categories, and Gemma 3 1B answers questions like "how much did I spend on food last month?"
-  on phones that can run it. Every AI answer is checked against rules before it touches the ledger.
-- **Built for India.** UPI, bank and card SMS from Indian banks, PDF and CSV statement import, amounts in lakh/crore
-  grouping, Indian financial year and old vs new tax regime comparison.
-- **More than a tracker.** Duplicate and transfer matching across accounts, subscription and bill detection,
-  safe-to-spend, goal planning, what-if scenarios, debt payoff and a home-screen widget.
+An Android personal-finance app that reads your bank, card and UPI messages, builds a clean ledger, tracks bills and goals,
+and answers questions with AI that runs entirely on the device. It has **no internet permission**, so your data can't leave the phone.
 
-Built by [Aayush Raj Verma](https://www.linkedin.com/in/aayushrajverma): product, design and engineering, working
-with AI coding agents.
+[![CI](https://github.com/Aayush-05/local-wealth-android/actions/workflows/ci.yml/badge.svg)](https://github.com/Aayush-05/local-wealth-android/actions/workflows/ci.yml)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?logo=jetpackcompose&logoColor=white)
+![On-device AI](https://img.shields.io/badge/AI-Gemma%20on--device-0F9D58)
+![No internet](https://img.shields.io/badge/Internet%20permission-none-1f1f1f)
 
-Product spec: [`docs/SPEC.md`](docs/SPEC.md). Play Store kit: [`docs/play/`](docs/play/README.md). Model pipeline:
-[`ml/`](ml/README.md).
+</div>
 
-## Modules
+<br/>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="190" alt="Home" /><br/><sub><b>Home</b><br/>Safe to spend, bills, net worth</sub></td>
+    <td align="center"><img src="docs/screenshots/activity.png" width="190" alt="Activity" /><br/><sub><b>Activity</b><br/>Every transaction, auto-categorised</sub></td>
+    <td align="center"><img src="docs/screenshots/insights.png" width="190" alt="Insights" /><br/><sub><b>Insights</b><br/>Where the money went</sub></td>
+    <td align="center"><img src="docs/screenshots/goals.png" width="190" alt="Goals" /><br/><sub><b>Goals</b><br/>Financial health score</sub></td>
+    <td align="center"><img src="docs/screenshots/bills.png" width="190" alt="Bills" /><br/><sub><b>Bills &amp; cards</b><br/>Card dues and recurring bills</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots use a synthetic three-month history (<code>tools/make_corpus.py</code>), not real data.</sub>
+
+## Why LW
+
+Most finance apps want your bank login, upload your transactions to a server and sell you a credit card. LW does the opposite.
+
+| | |
+|---|---|
+| 🔒 **Private by design** | No `INTERNET` permission; CI fails the build if one appears. The database is encrypted with SQLCipher, its key sits in the Android Keystore, and backups are password-encrypted. |
+| 🧠 **AI that stays on the phone** | Three small Gemma models do the clever parts offline: reading messy SMS, sorting spending into categories, and answering questions in plain language. |
+| 🇮🇳 **Built for India** | UPI, bank and card SMS formats, PDF/CSV bank statements, lakh/crore formatting, the Indian financial year and old vs new tax regime. |
+| ⚡ **Zero data entry** | Transactions arrive as messages land. Duplicates and self-transfers are matched automatically across accounts. |
+
+## What it does
+
+- **Ledger from messages**: bank, card and UPI SMS and notifications become transactions, merchants and accounts on their own.
+- **Statement import**: PDF (including password-protected) and CSV statements, plus receipt scanning with on-device OCR.
+- **Safe to spend**: how much you can spend today until your next salary, after bills and goals.
+- **Bills and subscriptions**: recurring payments, EMIs and credit-card dues are detected and put on a timeline.
+- **Insights**: monthly trends, category breakdown and unusual spending.
+- **Goals and planning**: goal planner, what-if scenarios, debt payoff and a financial health score.
+- **Tax**: old vs new regime comparison for the Indian financial year.
+- **Ask LW**: ask "how much did I spend on food last month?" and get an answer from your own data, computed on the phone.
+- **Extras**: home-screen widget, quick-settings tile, weekly summary, split bills, app lock and encrypted backup/restore.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Bank / card / UPI SMS<br/>and notifications] --> B[Rule-based parser]
+    S[PDF / CSV statements<br/>receipt OCR] --> B
+    B -->|"unknown format"| C[Fine-tuned Gemma 3 270M<br/>extractor]
+    C -->|"validated by rules"| D
+    B --> D[(Encrypted ledger<br/>Room + SQLCipher)]
+    D --> E[Dedup and transfer matching]
+    E --> F[Categories<br/>dictionary + EmbeddingGemma]
+    F --> G[Insights · Bills · Goals · Tax]
+    D --> H[Ask LW<br/>Gemma 3 1B]
+```
+
+Rules handle the formats they know, fast and exactly. The AI handles the long tail, and its output is always checked before it touches the ledger, so a model mistake can't corrupt your numbers.
+
+### On-device models
+
+| Model | Job | Runs on |
+|---|---|---|
+| Gemma 3 270M, fine-tuned for LW ([notebook](ml/LW_train_extractor.ipynb)) | Pull amount, merchant, account and type out of unfamiliar SMS | Every phone |
+| EmbeddingGemma 300M | Smart categories for merchants the dictionary doesn't know | Every phone |
+| Gemma 3 1B | Ask LW, the plain-language assistant | Phones with 6 GB+ RAM |
+
+Models ship as Play AI packs and run through MediaPipe. On supported phones, Gemini Nano can be used instead.
+
+## Tech stack
+
+Kotlin · Jetpack Compose · Hilt · Room + SQLCipher · WorkManager · MediaPipe GenAI (Gemma) · ML Kit OCR ·
+Android Keystore · Gradle convention plugins · GitHub Actions CI · 90+ unit tests
+
+<details>
+<summary><b>Project structure</b> (19 modules)</summary>
+
+<br/>
 
 | Module | Kind | What it does |
 |---|---|---|
@@ -48,6 +113,8 @@ Product spec: [`docs/SPEC.md`](docs/SPEC.md). Play Store kit: [`docs/play/`](doc
 | `ai_embedder` | AI pack | EmbeddingGemma 300M for smart categories, every phone, fast-follow |
 | `ai_assistant` | AI pack | Gemma 3 1B for Ask LW, only phones with 6 GB+ RAM (device targeting), fast-follow |
 
+</details>
+
 ## Build and test
 
 ```bash
@@ -70,3 +137,13 @@ adb shell run-as app.localwealth.debug cp /data/local/tmp/corpus.txt cache/corpu
 adb shell am broadcast -a app.localwealth.debug.SET_APP_LOCK -p app.localwealth.debug --ez enabled false --ez onboarded true --es inject corpus.txt
 adb emu sms send AXHDFCBK "Rs.1,499.00 spent on HDFC Bank Card x9087 at CROMA RETAIL on 2026-12-13:10:00:00."
 ```
+
+---
+
+<div align="center">
+
+Built by **[Aayush Raj Verma](https://www.linkedin.com/in/aayushrajverma)**: product, design and engineering, working with AI coding agents.
+
+Product spec: [`docs/SPEC.md`](docs/SPEC.md) · Play Store kit: [`docs/play/`](docs/play/README.md) · Model pipeline: [`ml/`](ml/README.md)
+
+</div>
