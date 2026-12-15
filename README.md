@@ -35,7 +35,7 @@ and answers questions with AI that runs entirely on the device. It has **no inte
 
 Most finance apps want your bank login, upload your transactions to a server and sell you a credit card. LW does the opposite.
 
-| | |
+| Promise | How |
 |---|---|
 | 🔒 **Private by design** | No `INTERNET` permission; CI fails the build if one appears. The database is encrypted with SQLCipher, its key sits in the Android Keystore, and backups are password-encrypted. |
 | 🧠 **AI that stays on the phone** | Three small Gemma models do the clever parts offline: reading messy SMS, sorting spending into categories, and answering questions in plain language. |
