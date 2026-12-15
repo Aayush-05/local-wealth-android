@@ -15,6 +15,8 @@ and answers questions with AI that runs entirely on the device. It has **no inte
 ![On-device AI](https://img.shields.io/badge/AI-Gemma%20on--device-0F9D58)
 ![No internet](https://img.shields.io/badge/Internet%20permission-none-1f1f1f)
 
+[**⬇️ Download the APK (early preview)**](https://github.com/Aayush-05/local-wealth-android/releases/latest)
+
 </div>
 
 <br/>
