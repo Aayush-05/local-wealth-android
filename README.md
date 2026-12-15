@@ -99,7 +99,7 @@ Rules handle the formats they know, fast and exactly. The AI handles the long ta
 
 | Model | Job | Runs on |
 |---|---|---|
-| Gemma 3 270M, fine-tuned for LW ([notebook](ml/LW_train_extractor.ipynb)) | Pull amount, merchant, account and type out of unfamiliar SMS | Every phone |
+| Gemma 3 270M, being fine-tuned for LW ([training pipeline](ml/README.md)) | Pull amount, merchant, account and type out of unfamiliar SMS | Every phone, once trained |
 | EmbeddingGemma 300M | Smart categories for merchants the dictionary doesn't know | Every phone |
 | Gemma 3 1B | Ask LW, the plain-language assistant | Phones with 6 GB+ RAM |
 
